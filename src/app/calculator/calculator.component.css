@@ -1,0 +1,232 @@
+/* Existing styles remain the same, add these new styles */
+
+/* Mode Toggle Buttons */
+.mode-toggle {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.scientific-toggle, .angle-toggle {
+  padding: 8px 16px;
+  border: 2px solid #333;
+  border-radius: 5px;
+  background-color: #e0e0e0;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.scientific-toggle:hover, .angle-toggle:hover {
+  background-color: #d0d0d0;
+}
+
+.scientific-toggle.active {
+  background-color: #4a90e2;
+  color: white;
+}
+
+/* Scientific Calculator Layout */
+.buttons.scientific {
+  grid-template-columns: repeat(5, 1fr);
+  grid-gap: 8px;
+}
+
+.scientific-row {
+  display: contents;
+}
+
+.basic-buttons {
+  display: contents;
+}
+
+.parentheses-row {
+  display: contents;
+}
+
+/* Scientific Function Buttons */
+.sci-btn {
+  padding: 12px 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  background-color: #ff9500;
+  color: white;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.sci-btn:hover {
+  background-color: #e68600;
+}
+
+.sci-btn:active {
+  background-color: #cc7700;
+  transform: scale(0.95);
+}
+
+/* Operator Button Styling */
+.operator {
+  background-color: #ff9500;
+  color: white;
+}
+
+.operator:hover {
+  background-color: #e68600;
+}
+
+.operator:active {
+  background-color: #cc7700;
+}
+
+/* Enhanced Display */
+.display {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: right;
+  min-height: 100px;
+}
+
+.previous-operand {
+  color: #666;
+  font-size: 1rem;
+  min-height: 24px;
+  margin-bottom: 5px;
+}
+
+.current-operand {
+  color: #333;
+  font-size: 1.8rem;
+  font-weight: bold;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Responsive Design for Scientific Mode */
+@media (max-width: 600px) {
+  .buttons.scientific {
+    grid-template-columns: repeat(4, 1fr);
+    font-size: 0.9rem;
+  }
+  
+  .sci-btn {
+    padding: 10px 6px;
+    font-size: 0.8rem;
+  }
+  
+  .mode-toggle {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+/* Error State */
+.current-operand.error {
+  color: #ff4444;
+  font-size: 1.5rem;
+}
+
+/* Function Highlighting */
+.sci-btn.active {
+  background-color: #007acc;
+  box-shadow: 0 0 5px rgba(0, 122, 204, 0.5);
+}
+/* Scientific button layout (for .buttons-scientific) */
+.buttons-scientific {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sci-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 2px;
+}
+.numgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+/* Button styles: keep or merge with your existing */
+button {
+  padding: 15px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #e0e0e0;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+button:hover {
+  background-color: #d0d0d0;
+}
+button:active,
+button.key-pressed {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1) inset;
+  background-color: #b0b0b0 !important;
+}
+/* Scientific function color (optional! for clarity) */
+.sci-row button {
+  background-color: #ff9500;
+  color: white;
+}
+.sci-row button:hover,
+.sci-row button:focus {
+  background-color: #e68600;
+}
+
+/* Operator button styling */
+.op {
+  background-color: #ff9500;
+  color: white;
+}
+.op:hover { background-color: #e68600; }
+
+.span-two {
+  grid-column: span 2;
+}
+
+/* Responsive: stack sci rows tightly on small screens */
+@media (max-width: 600px) {
+  .sci-row, .numgrid { gap: 4px; }
+  button { font-size: 1rem; padding: 10px; }
+}
+/* Center and box styling for the calculator */
+body, html {
+  min-height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+.calculator {
+  /* Make it a card-style box */
+  max-width: 410px;
+  margin: 40px auto;
+  border: 2px solid #333;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.16), 0 1.5px 3px rgba(0,0,0,0.09);
+  background: #fafbfc;
+  padding: 24px 20px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 0;
+}
+
+/* To make sure calculator is vertically centered on the page (optional, cleaner!) */
+body, html {
+  height: 100%;
+  background: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

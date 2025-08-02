@@ -1,0 +1,76 @@
+<div class="calculator">
+  <div class="mode-toggle">
+    <button (click)="toggleScientificMode()" [class.active]="isScientificMode" class="scientific-toggle">
+      {{ isScientificMode ? 'Basic' : 'Scientific' }}
+    </button>
+    <button *ngIf="isScientificMode" (click)="toggleAngleMode()" class="angle-toggle">
+      {{ angleMode }}
+    </button>
+  </div>
+
+  <div class="display">
+    <div class="previous-operand">{{ getPreviousOperandDisplay() }}</div>
+    <div class="current-operand">{{ getCurrentOperandDisplay() }}</div>
+  </div>
+
+  <div [class.buttons]="!isScientificMode" [class.buttons-scientific]="isScientificMode">
+    <!-- Scientific Buttons (row blocks, only when in scientific mode) -->
+    <ng-container *ngIf="isScientificMode">
+      <div class="sci-row">
+        <button (click)="addFunction('sin')">sin</button>
+        <button (click)="addFunction('cos')">cos</button>
+        <button (click)="addFunction('tan')">tan</button>
+        <button (click)="addFunction('log')">log</button>
+        <button (click)="addFunction('ln')">ln</button>
+      </div>
+      <div class="sci-row">
+        <button (click)="addFunction('asin')">sin⁻¹</button>
+        <button (click)="addFunction('acos')">cos⁻¹</button>
+        <button (click)="addFunction('atan')">tan⁻¹</button>
+        <button (click)="addFunction('sqrt')">√</button>
+        <button (click)="addFunction('exp')">exp</button>
+      </div>
+      <div class="sci-row">
+        <button (click)="addConstant('pi')">π</button>
+        <button (click)="addConstant('e')">e</button>
+        <button (click)="addFunction('pow')">xʸ</button>
+        <button (click)="addFunction('square')">x²</button>
+        <button (click)="addFunction('factorial')">x!</button>
+      </div>
+    </ng-container>
+
+    <!-- Numerical and operator buttons ALWAYS present -->
+    <div class="numgrid">
+      <button (click)="clear()" class="span-two">AC</button>
+      <button (click)="deleteNumber()">DEL</button>
+      <button (click)="chooseOperation('/')" class="op">÷</button>
+
+      <button (click)="appendNumber('7')">7</button>
+      <button (click)="appendNumber('8')">8</button>
+      <button (click)="appendNumber('9')">9</button>
+      <button (click)="chooseOperation('*')" class="op">×</button>
+
+      <button (click)="appendNumber('4')">4</button>
+      <button (click)="appendNumber('5')">5</button>
+      <button (click)="appendNumber('6')">6</button>
+      <button (click)="chooseOperation('-')" class="op">-</button>
+
+      <button (click)="appendNumber('1')">1</button>
+      <button (click)="appendNumber('2')">2</button>
+      <button (click)="appendNumber('3')">3</button>
+      <button (click)="chooseOperation('+')" class="op">+</button>
+
+      <ng-container *ngIf="isScientificMode">
+        <button (click)="appendNumber('(')">(</button>
+        <button (click)="appendNumber(')')">)</button>
+        <button (click)="calculatePercentage()">%</button>
+        <button (click)="appendNumber('0')" class="span-two">0</button>
+      </ng-container>
+      <ng-container *ngIf="!isScientificMode">
+        <button (click)="appendNumber('0')" class="span-two">0</button>
+      </ng-container>
+      <button (click)="appendNumber('.')">.</button>
+      <button (click)="compute()" class="op">=</button>
+    </div>
+  </div>
+</div>
